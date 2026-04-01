@@ -1,0 +1,62 @@
+.home-content {
+  --background: #121212;
+}
+
+.home-hero {
+  padding: 32px 20px 16px 20px;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: #aaaaaa;
+}
+
+.daily-card {
+  margin: 12px 16px;
+  background: #1e1e1e;
+  border-radius: 16px;
+  color: #ffffff;
+  border-left: 4px solid #f4a300;
+}
+
+.daily-card ion-card-title {
+  color: #f4a300;
+  font-size: 18px;
+}
+
+.daily-card p {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #dddddd;
+}
+
+.quick-grid {
+  display: flex;
+  gap: 12px;
+  padding: 8px 16px;
+}
+
+.quick-card {
+  flex: 1;
+  background: #1e1e1e;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.quick-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #f4a300;
+  font-size: 14px;
+  padding: 16px 8px;
+}

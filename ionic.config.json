@@ -1,0 +1,7 @@
+{
+  "name": "SmartClimb",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
