@@ -1,117 +1,112 @@
 import React, { useState } from 'react';
-import {
-  IonContent, IonHeader, IonPage, IonTitle, IonToolbar,
-  IonCard, IonCardHeader, IonCardTitle, IonCardContent,
-  IonButton, IonIcon, IonBadge, IonChip,
-} from '@ionic/react';
-import { checkmarkCircle, ellipseOutline, homeOutline, barbellOutline } from 'ionicons/icons';
+import { IonContent, IonHeader, IonPage, IonToolbar } from '@ionic/react';
+import { ALL_EXERCISES } from '../data/exercises';
 
-const workouts = [
-  {
-    id: 1,
-    name: 'Home Starter',
-    type: 'home',
-    level: 'Začetnik',
-    duration: '30 min',
-    exercises: ['Push-ups 3x15', 'Hollow Body Hold 3x30s', 'Australian Rows 3x12', 'Plank 3x45s'],
-  },
-  {
-    id: 2,
-    name: 'Hangboard Session',
-    type: 'gym',
-    level: 'Srednji',
-    duration: '45 min',
-    exercises: ['Warm-up 10 min', 'Half-crimp Hang 6x10s', 'Open Hand Hang 6x10s', 'Pull-ups 4x8'],
-  },
-  {
-    id: 3,
-    name: 'Core Power',
-    type: 'home',
-    level: 'Vsi',
-    duration: '25 min',
-    exercises: ['Plank 4x45s', 'L-sit 3x15s', 'Hollow Body 4x30s', 'Push-ups 3x10'],
-  },
-  {
-    id: 4,
-    name: 'Gym Full Session',
-    type: 'gym',
-    level: 'Napredni',
-    duration: '60 min',
-    exercises: ['Pull-ups 5x8', 'One-arm Hang 4x5s', 'Dips 4x10', 'Core circuit 3x'],
-  },
+const filters = [
+  { key: 'bodyweight', label: '💪 Telo', color: '#22C55E' },
+  { key: 'hangboard', label: '🤜 Hangboard', color: '#F59E0B' },
+  { key: 'core', label: '🔥 Core', color: '#EF4444' },
+  { key: 'fingerstrength', label: '☝️ Prsti', color: '#A855F7' },
+  { key: 'endurance', label: '🌊 Vzdržlj.', color: '#06B6D4' },
 ];
 
 const Tab3: React.FC = () => {
-  const [completed, setCompleted] = useState<number[]>([]);
+  const [filter, setFilter] = useState('bodyweight');
+  const [expanded, setExpanded] = useState<number | null>(null);
+  const filtered = ALL_EXERCISES.filter(e => e.category === filter);
+  const activeFilter = filters.find(f => f.key === filter)!;
 
-  const toggle = (id: number) => {
-    setCompleted(prev =>
-      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
-    );
-  };
+  const diffLabel = { beginner: 'Začetnik', intermediate: 'Srednji', advanced: 'Napredni' };
+  const diffColor = { beginner: '#22C55E', intermediate: '#F59E0B', advanced: '#EF4444' };
 
   return (
     <IonPage>
-      <IonHeader>
-        <IonToolbar color="dark">
-          <IonTitle>🏋️ Treningi</IonTitle>
+      <IonHeader className="ion-no-border">
+        <IonToolbar>
+          <div style={{ paddingTop: 8, paddingBottom: 8 }}>
+            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 800, color: 'var(--sc-text)' }}>📚 Vaje</h1>
+          </div>
         </IonToolbar>
       </IonHeader>
 
-      <IonContent style={{ '--background': '#121212' }}>
+      <IonContent>
+        <div className="sc-page" style={{ paddingTop: 16 }}>
 
-        {/* Stats bar */}
-        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', padding: '16px', background: '#1a1a1a', margin: '12px 16px', borderRadius: '12px' }}>
-          <div style={{ textAlign: 'center' }}>
-            <p style={{ color: '#f4a300', fontSize: '24px', fontWeight: 800, margin: 0 }}>{completed.length}</p>
-            <p style={{ color: '#888', fontSize: '12px', margin: 0 }}>Opravljeni</p>
+          <div style={{ display: 'flex', gap: 6, marginBottom: 20, overflowX: 'auto', paddingBottom: 4 }}>
+            {filters.map(f => (
+              <button key={f.key} onClick={() => { setFilter(f.key); setExpanded(null); }} style={{
+                flexShrink: 0, padding: '9px 14px',
+                background: filter === f.key ? `${f.color}22` : 'var(--sc-card)',
+                border: `1.5px solid ${filter === f.key ? f.color : 'var(--sc-border)'}`,
+                borderRadius: 12, cursor: 'pointer',
+                color: filter === f.key ? f.color : 'var(--sc-text-2)',
+                fontSize: 12, fontWeight: 600, whiteSpace: 'nowrap',
+              }}>{f.label}</button>
+            ))}
           </div>
-          <div style={{ textAlign: 'center' }}>
-            <p style={{ color: '#ffffff', fontSize: '24px', fontWeight: 800, margin: 0 }}>{workouts.length - completed.length}</p>
-            <p style={{ color: '#888', fontSize: '12px', margin: 0 }}>Preostali</p>
-          </div>
-        </div>
 
-        {/* Workout cards */}
-        {workouts.map(w => {
-          const done = completed.includes(w.id);
-          return (
-            <IonCard key={w.id} style={{
-              margin: '8px 16px',
-              background: done ? '#1a2e1a' : '#1e1e1e',
-              borderRadius: '16px',
-              borderLeft: `4px solid ${done ? '#2dd36f' : '#f4a300'}`,
-            }}>
-              <IonCardHeader>
-                <IonCardTitle style={{ color: done ? '#2dd36f' : '#ffffff', fontSize: '18px' }}>
-                  <IonIcon icon={w.type === 'home' ? homeOutline : barbellOutline} style={{ marginRight: '8px' }} />
-                  {w.name}
-                </IonCardTitle>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '6px' }}>
-                  <IonChip style={{ '--background': '#2a2a2a', '--color': '#aaa', fontSize: '12px' }}>{w.level}</IonChip>
-                  <IonChip style={{ '--background': '#2a2a2a', '--color': '#aaa', fontSize: '12px' }}>⏱ {w.duration}</IonChip>
+          {filtered.map(ex => {
+            const open = expanded === ex.id;
+            return (
+              <div key={ex.id} style={{
+                background: 'var(--sc-card)', borderRadius: 14, marginBottom: 10,
+                border: '1px solid var(--sc-border)',
+                borderLeft: `3px solid ${activeFilter.color}`, overflow: 'hidden',
+              }}>
+                <div onClick={() => setExpanded(open ? null : ex.id)}
+                  style={{ padding: '14px 16px', cursor: 'pointer', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ fontSize: 24 }}>{ex.emoji}</span>
+                    <div>
+                      <p style={{ margin: '0 0 3px', fontSize: 15, fontWeight: 700, color: 'var(--sc-text)' }}>{ex.name}</p>
+                      <p style={{ margin: 0, fontSize: 11, color: 'var(--sc-text-3)' }}>
+                        {ex.sets} setov · {ex.reps ? `${ex.reps} ponovitev` : `${ex.duration}s`} · {ex.equipment[0] || 'Brez opreme'}
+                      </p>
+                    </div>
+                  </div>
+                  <span style={{
+                    background: `${diffColor[ex.difficulty]}22`,
+                    color: diffColor[ex.difficulty],
+                    fontSize: 10, fontWeight: 700,
+                    padding: '3px 8px', borderRadius: 20, flexShrink: 0,
+                  }}>{diffLabel[ex.difficulty]}</span>
                 </div>
-              </IonCardHeader>
 
-              <IonCardContent>
-                {w.exercises.map((ex, i) => (
-                  <p key={i} style={{ color: '#cccccc', margin: '4px 0', fontSize: '14px' }}>• {ex}</p>
-                ))}
-
-                <IonButton
-                  expand="block"
-                  color={done ? 'success' : 'warning'}
-                  style={{ marginTop: '12px' }}
-                  onClick={() => toggle(w.id)}
-                >
-                  <IonIcon icon={done ? checkmarkCircle : ellipseOutline} slot="start" />
-                  {done ? 'Opravljeno ✓' : 'Označi kot opravljeno'}
-                </IonButton>
-              </IonCardContent>
-            </IonCard>
-          );
-        })}
-
+                {open && (
+                  <div style={{ padding: '0 16px 16px', borderTop: '1px solid var(--sc-border)' }}>
+                    <p style={{ margin: '12px 0 8px', color: 'var(--sc-text-2)', fontSize: 14, lineHeight: 1.6 }}>{ex.desc}</p>
+                    <p style={{ margin: '0 0 6px', color: 'var(--sc-text-3)', fontSize: 11, fontWeight: 600, textTransform: 'uppercase', letterSpacing: 0.8 }}>Nasveti</p>
+                    {ex.tips.map((tip, i) => (
+                      <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 4 }}>
+                        <span style={{ color: activeFilter.color, flexShrink: 0 }}>•</span>
+                        <span style={{ color: 'var(--sc-text-2)', fontSize: 13 }}>{tip}</span>
+                      </div>
+                    ))}
+                    <div style={{ display: 'flex', gap: 6, marginTop: 10, flexWrap: 'wrap' }}>
+                      {ex.muscles.map(m => (
+                        <span key={m} style={{ background: 'var(--sc-card-2)', color: 'var(--sc-text-3)', fontSize: 11, padding: '3px 8px', borderRadius: 20 }}>{m}</span>
+                      ))}
+                    </div>
+                    <div style={{ display: 'flex', gap: 8, marginTop: 10 }}>
+                      <div style={{ flex: 1, background: 'var(--sc-card-2)', borderRadius: 10, padding: '10px', textAlign: 'center' }}>
+                        <p style={{ margin: 0, color: activeFilter.color, fontSize: 18, fontWeight: 800 }}>{ex.sets}</p>
+                        <p style={{ margin: 0, color: 'var(--sc-text-3)', fontSize: 11 }}>setov</p>
+                      </div>
+                      <div style={{ flex: 1, background: 'var(--sc-card-2)', borderRadius: 10, padding: '10px', textAlign: 'center' }}>
+                        <p style={{ margin: 0, color: activeFilter.color, fontSize: 18, fontWeight: 800 }}>{ex.reps || `${ex.duration}s`}</p>
+                        <p style={{ margin: 0, color: 'var(--sc-text-3)', fontSize: 11 }}>{ex.reps ? 'ponovitev' : 'sekund'}</p>
+                      </div>
+                      <div style={{ flex: 1, background: 'var(--sc-card-2)', borderRadius: 10, padding: '10px', textAlign: 'center' }}>
+                        <p style={{ margin: 0, color: activeFilter.color, fontSize: 18, fontWeight: 800 }}>{ex.rest}s</p>
+                        <p style={{ margin: 0, color: 'var(--sc-text-3)', fontSize: 11 }}>počitek</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       </IonContent>
     </IonPage>
   );

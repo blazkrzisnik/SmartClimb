@@ -1,0 +1,93 @@
+/* ── TABS ── */
+ion-tab-bar {
+  --background: var(--sc-bg-secondary);
+  --border: 1px solid var(--sc-border);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: 60px;
+}
+
+ion-tab-button {
+  --color: var(--sc-text-3);
+  --color-selected: var(--sc-accent);
+}
+
+ion-toolbar {
+  --background: var(--sc-bg);
+  --border-width: 0;
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
+
+ion-content {
+  --background: var(--sc-bg);
+}
+
+/* ── CARDS ── */
+.sc-card {
+  background: var(--sc-card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--sc-border);
+}
+
+.sc-card-2 {
+  background: var(--sc-card-2);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: 1px solid var(--sc-border);
+}
+
+/* ── TYPOGRAPHY ── */
+.sc-title   { font-size: 28px; font-weight: 800; color: var(--sc-text); margin: 0; }
+.sc-heading { font-size: 18px; font-weight: 700; color: var(--sc-text); margin: 0 0 4px 0; }
+.sc-label   { font-size: 13px; font-weight: 500; color: var(--sc-text-2); text-transform: uppercase; letter-spacing: .8px; }
+.sc-body    { font-size: 15px; color: var(--sc-text-2); line-height: 1.5; }
+.sc-small   { font-size: 12px; color: var(--sc-text-3); }
+
+/* ── BUTTONS ── */
+.sc-btn-primary {
+  width: 100%;
+  padding: 16px;
+  background: var(--sc-accent);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity .2s;
+}
+.sc-btn-primary:active { opacity: .8; }
+
+.sc-btn-secondary {
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--sc-accent);
+  border: 1.5px solid var(--sc-accent);
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ── BADGE ── */
+.sc-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.sc-badge-blue   { background: rgba(59,130,246,.15); color: #3B82F6; }
+.sc-badge-green  { background: rgba(34,197,94,.15);  color: #22C55E; }
+.sc-badge-orange { background: rgba(245,158,11,.15); color: #F59E0B; }
+.sc-badge-red    { background: rgba(239,68,68,.15);  color: #EF4444; }
+
+/* ── DIVIDER ── */
+.sc-divider { height: 1px; background: var(--sc-border); margin: 16px 0; }
+
+/* ── PAGE PADDING ── */
+.sc-page { padding: 0 20px 100px 20px; }

@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 type Theme = 'dark' | 'light';
-
 interface ThemeContextType {
   theme: Theme;
   toggleTheme: () => void;

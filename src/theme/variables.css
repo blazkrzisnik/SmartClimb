@@ -1,65 +1,90 @@
-/* ============================================
-   SMARTCLIMB — GLOBAL COLOR SYSTEM
-   ============================================ */
-
 :root {
-  --sc-accent:        #3B82F6;
-  --sc-accent-light:  #60A5FA;
-  --sc-accent-dark:   #2563EB;
-  --sc-success:       #22C55E;
-  --sc-warning:       #F59E0B;
-  --sc-danger:        #EF4444;
-
-  --ion-font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --sc-accent: #3B82F6;
+  --sc-accent-light: #60A5FA;
+  --sc-accent-dark: #2563EB;
+  --sc-success: #22C55E;
+  --sc-warning: #F59E0B;
+  --sc-danger: #EF4444;
+  --ion-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
-/* ── DARK MODE (privzeto) ── */
 body {
-  --sc-bg:            #0D0D0D;
-  --sc-bg-secondary:  #141414;
-  --sc-card:          #1A1A1A;
-  --sc-card-2:        #222222;
-  --sc-border:        #2A2A2A;
-  --sc-text:          #FFFFFF;
-  --sc-text-2:        #A0A0A0;
-  --sc-text-3:        #606060;
-
-  --ion-background-color:             #0D0D0D;
-  --ion-background-color-rgb:         13,13,13;
-  --ion-text-color:                   #FFFFFF;
-  --ion-text-color-rgb:               255,255,255;
-  --ion-card-background:              #1A1A1A;
-  --ion-toolbar-background:           #0D0D0D;
-  --ion-tab-bar-background:           #111111;
-  --ion-tab-bar-border-color:         #2A2A2A;
-  --ion-item-background:              #1A1A1A;
-  --ion-border-color:                 #2A2A2A;
-  --ion-color-primary:                #3B82F6;
-  --ion-color-primary-rgb:            59,130,246;
-  --ion-color-primary-contrast:       #ffffff;
-  --ion-color-primary-shade:          #2563EB;
-  --ion-color-primary-tint:           #60A5FA;
+  --sc-bg: #0D0D0D;
+  --sc-bg-secondary: #141414;
+  --sc-card: #1A1A1A;
+  --sc-card-2: #222222;
+  --sc-border: #2A2A2A;
+  --sc-text: #FFFFFF;
+  --sc-text-2: #A0A0A0;
+  --sc-text-3: #606060;
+  --ion-background-color: #0D0D0D;
+  --ion-text-color: #FFFFFF;
+  --ion-card-background: #1A1A1A;
+  --ion-toolbar-background: #0D0D0D;
+  --ion-tab-bar-background: #111111;
+  --ion-tab-bar-border-color: #2A2A2A;
+  --ion-item-background: #1A1A1A;
+  --ion-border-color: #2A2A2A;
+  --ion-color-primary: #3B82F6;
+  --ion-color-primary-rgb: 59,130,246;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #2563EB;
+  --ion-color-primary-tint: #60A5FA;
 }
 
-/* ── LIGHT MODE ── */
 body.light-mode {
-  --sc-bg:            #FFFFFF;
-  --sc-bg-secondary:  #F9F9F9;
-  --sc-card:          #F5F5F5;
-  --sc-card-2:        #EBEBEB;
-  --sc-border:        #E0E0E0;
-  --sc-text:          #0D0D0D;
-  --sc-text-2:        #555555;
-  --sc-text-3:        #999999;
+  --sc-bg: #FFFFFF;
+  --sc-bg-secondary: #F9F9F9;
+  --sc-card: #F5F5F5;
+  --sc-card-2: #EBEBEB;
+  --sc-border: #E0E0E0;
+  --sc-text: #0D0D0D;
+  --sc-text-2: #555555;
+  --sc-text-3: #999999;
+  --ion-background-color: #FFFFFF;
+  --ion-text-color: #0D0D0D;
+  --ion-card-background: #F5F5F5;
+  --ion-toolbar-background: #FFFFFF;
+  --ion-tab-bar-background: #F5F5F5;
+  --ion-tab-bar-border-color: #E0E0E0;
+  --ion-item-background: #F5F5F5;
+  --ion-border-color: #E0E0E0;
+}
 
-  --ion-background-color:             #FFFFFF;
-  --ion-background-color-rgb:         255,255,255;
-  --ion-text-color:                   #0D0D0D;
-  --ion-text-color-rgb:               13,13,13;
-  --ion-card-background:              #F5F5F5;
-  --ion-toolbar-background:           #FFFFFF;
-  --ion-tab-bar-background:           #F5F5F5;
-  --ion-tab-bar-border-color:         #E0E0E0;
-  --ion-item-background:              #F5F5F5;
-  --ion-border-color:                 #E0E0E0;
+ion-tab-bar {
+  --background: var(--sc-bg-secondary);
+  height: 60px;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+ion-tab-button {
+  --color: var(--sc-text-3);
+  --color-selected: var(--sc-accent);
+}
+ion-toolbar {
+  --background: var(--sc-bg);
+  --border-width: 0;
+  --padding-start: 20px;
+  --padding-end: 20px;
+}
+ion-content {
+  --background: var(--sc-bg);
+}
+.sc-page {
+  padding: 0 20px 100px 20px;
+}
+.sc-card {
+  background: var(--sc-card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  border: 1px solid var(--sc-border);
+}
+.sc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sc-text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+  display: block;
 }
